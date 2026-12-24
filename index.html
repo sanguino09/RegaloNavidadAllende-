@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un regalo para Allende</title>
+<meta name="claude:search" content="Regalo de Navidad en 3D: un salón de noche con un abeto iluminado y una caja con lazo rojo en el centro. Se toca la caja, la cámara se acerca, se abre la tapa y sale una foto con una dedicatoria, con música de cajita. Tarjeta navideña interactiva, felicitación animada, gift box reveal.">
+<meta name="theme-color" content="#120a07">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Playwrite+ES:wght@300;400&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="cargando">
+<canvas id="escena" aria-hidden="true"></canvas>
+
+<main>
+  <section id="portada">
+    <h1>Allende, hay algo para ti debajo del árbol</h1>
+    <div id="carga" role="status"><span>Encendiendo las luces</span><i><b></b></i></div>
+    <button id="abrir" type="button">Abrir el regalo</button>
+  </section>
+
+  <!-- La foto es img/foto.jpg. La dedicatoria se cambia aquí mismo. -->
+  <section id="tarjeta" aria-live="polite" hidden>
+    <img id="hueco" src="img/foto.jpg" alt="Una foto de los cuatro poniendo caras divertidas">
+    <div id="texto">
+      <p class="grande">Allende,</p>
+      <p>siento no poder darte un regalo en persona para que puedas abrir, pero con esto quiero recordarte</p>
+      <p class="grande">lo mucho que te quiero.</p>
+      <p class="fecha">25 de diciembre de 2026</p>
+      <button id="otra" type="button">Volver a abrirlo</button>
+    </div>
+  </section>
+</main>
+
+<button id="sonido" type="button" aria-pressed="true" aria-label="Música">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="tacha" d="M3 3l18 18"/>
+  </svg>
+</button>
+
+<script type="module" src="js/escena.js" onerror="document.body.className='plano'"></script>
+</body>
+</html>
