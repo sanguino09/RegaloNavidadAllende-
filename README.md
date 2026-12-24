@@ -1,24 +1,39 @@
 # Un regalo para Allende
 
-Felicitación de Navidad en 3D: un árbol iluminado, una caja con lazo debajo, y al tocarla se abre y sale una foto con una dedicatoria.
+Felicitación de Navidad en 3D: un árbol iluminado y una caja con lazo debajo. Al tocarla, la cámara se acerca, se abre la tapa y sale una foto con una dedicatoria.
+
+La escena 3D va ya renderizada (imágenes y vídeo), así que la web pesa poco y va fluida en cualquier móvil. No hay que compilar nada.
+
+## Desplegar en GitHub Pages
+
+**Settings → Pages → Source: Deploy from a branch**, elige la rama y la carpeta `/ (root)`, y guarda.
 
 ## Cambiar algo
 
-- **Dedicatoria:** está en `index.html`, dentro de `<div id="texto">`.
-- **Foto:** sustituye `img/foto.jpg` (mejor en vertical, proporción 3:4).
-- **Texto bajo la foto:** busca `Diciembre 2026` en `js/escena.js`.
+- **Dedicatoria, título y texto bajo la foto:** en `index.html`.
+- **Foto:** sustituye `media/foto.jpg` (en vertical, proporción 3:4).
 
 ## Verlo en el ordenador
-
-Necesita un servidor local, no vale con abrir el archivo:
 
 ```
 npx serve .
 ```
 
-## Con qué está hecho
+## Qué hay dentro
 
-- [three.js](https://threejs.org) (licencia MIT), cargado desde jsDelivr.
+- `index.html`, `estilo.css`, `regalo.js`, `musica.js`: la web, sin librerías.
+- `media/`: la foto y la escena renderizada, en vertical (`v`) y en horizontal (`h`).
+- `estudio/`: la escena 3D de la que salen esas imágenes. Solo hace falta para volver a renderizarla:
+
+```
+cd estudio
+node render.cjs v 0 174 salida     # fotogramas de la apertura
+node render.cjs v fotos . salida   # imágenes de reposo y medidas
+```
+
+## Créditos
+
+- [three.js](https://threejs.org), licencia MIT.
 - De [Poly Haven](https://polyhaven.com), todo CC0: el salón `christmas_photo_studio_01`, los candelabros `brass_candleholders` y las texturas `herringbone_parquet`, `crepe_satin` y `knitted_fleece`.
-- El abeto, la caja y el lazo se generan por código. La estructura de las ramas está inspirada en el modelo `fir_sapling` de Poly Haven.
-- La música es «Noche de paz» (F. X. Gruber, 1818), sintetizada en el navegador.
+- El abeto, la caja y el lazo se generan por código.
+- Música: «Noche de paz» (F. X. Gruber, 1818), sintetizada en el navegador.

@@ -189,12 +189,14 @@ export function crearArbol({ movil }) {
         float f = foco(vL0) + foco(vL1) + foco(vL2);
         totalEmissiveRadiance += (diffuseColor.rgb + .012) * vec3(1., .62, .27) * f * 6.;`);
   };
+  // la cámara nunca ve la espalda del árbol: esas ramas no se dibujan
+  const visibles = ramas.filter(r => r.p.z + r.dir.z * r.s > -0.2);
   const variantes = movil ? 2 : 3;
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), qr = new THREE.Quaternion();
   const X = V(1, 0, 0), c = new THREE.Color();
   for (let v = 0; v < variantes; v++) {
     const geo = crearRama(azar(70 + v), movil ? 0.021 : 0.0105, movil ? 0.0088 : 0.0056);
-    const mias = ramas.filter((_, i) => i % variantes === v);
+    const mias = visibles.filter((_, i) => i % variantes === v);
     const inst = new THREE.InstancedMesh(geo, material, mias.length);
     const L = [0, 1, 2].map(() => new Float32Array(mias.length * 4));
     mias.forEach((r, i) => {
@@ -319,7 +321,7 @@ export function crearArbol({ movil }) {
     const y = y0 - 0.05 * onda * (1 - u * 0.6);
     const r = radioEn(y) * (0.9 + 0.05 * onda) + 0.012;
     const p = V(Math.cos(a) * r, y, Math.sin(a) * r);
-    if (!previo || p.distanceTo(previo) > 0.0165) { cuentas.push(p); previo = p; }
+    if (!previo || p.distanceTo(previo) > 0.0165) { if (p.z > -0.15) cuentas.push(p); previo = p; }
   }
   const collar = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0074, movil ? 6 : 8, movil ? 5 : 6), oro, cuentas.length);
   cuentas.forEach((p, i) => collar.setMatrixAt(i, m.compose(p, q.identity(), V(1, 1, 1))));
@@ -359,13 +361,13 @@ export function crearArbol({ movil }) {
   const calida = new THREE.Color(1, 0.56, 0.2);
   return {
     grupo,
-    actualizar(t, on) {
+    actualizar(t, on, tit = 0.18) {
       tiempo.value = t;
       encendido.value = on;
       luces.forEach((p, i) => {
         const s = (i * 0.618) % 1;
         const e = THREE.MathUtils.smoothstep(on, p.y * 0.36, p.y * 0.36 + 0.2);
-        const k = e * (0.82 + 0.18 * Math.sin(t * (1.1 + ((s * 7) % 1)) + s * 40));
+        const k = e * (1 - tit + tit * Math.sin(t * (1.1 + ((s * 7) % 1)) + s * 40));
         bombilla.instanceColor.setXYZ(i, 0.06 + 9 * k, 0.04 + 5.6 * k, 0.02 + 2.2 * k);
         colHalo.set([calida.r * k * 0.5, calida.g * k * 0.5, calida.b * k * 0.5], i * 3);
       });

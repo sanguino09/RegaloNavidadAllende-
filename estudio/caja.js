@@ -268,7 +268,7 @@ export function crearCaja({ nombre, saten }) {
   const N = 420;
   const chispas = Array.from({ length: N }, () => {
     const a = rnd() * 6.283, v = 0.12 + 0.5 * rnd() ** 1.4;
-    return { a, v, sube: 0.7 + 1.5 * rnd(), t0: rnd() ** 1.6 * 4.2, vida: 1.8 + 2.2 * rnd(), g: rnd() * 6.28, s: rnd() };
+    return { a, v, sube: 0.7 + 1.5 * rnd(), t0: rnd() ** 1.6 * 2.6, vida: 1.6 + 1.6 * rnd(), g: rnd() * 6.28, s: rnd() };
   });
   const gc = new THREE.BufferGeometry();
   gc.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
@@ -293,7 +293,7 @@ export function crearCaja({ nombre, saten }) {
   return {
     grupo, tapa, paredes, luz, lazo,
     // k: intensidad de la luz interior; t: reloj; tc: segundos desde que se abre
-    brillar(k, t, tc, abierta) {
+    brillar(k, t, tc, abierta, chispa) {
       dentro.emissiveIntensity = 1.15 * k;
       luz.intensity = 0.7 * k * abierta;
       rayos.visible = nube.visible = k > 0.001;
@@ -308,7 +308,7 @@ export function crearCaja({ nombre, saten }) {
         if (f <= 0 || f >= 1) { K.setXYZ(i, 0, 0, 0); return; }
         const r = 0.1 + c.v * (1 - Math.exp(-u * 1.3));
         P.setXYZ(i, Math.cos(c.a + u * 0.4) * r, H + c.sube * (1 - Math.exp(-u * 1.1)) * 0.95, Math.sin(c.a + u * 0.4) * r);
-        const b = Math.sin(Math.PI * f ** 0.6) * (0.55 + 0.45 * Math.sin(u * 9 + c.g)) * (0.5 + 1.8 * c.s);
+        const b = Math.sin(Math.PI * f ** 0.6) * (0.55 + 0.45 * Math.sin(u * 9 + c.g)) * (0.5 + 1.8 * c.s) * chispa;
         K.setXYZ(i, 2.2 * b, 1.35 * b, 0.55 * b);
       });
       P.needsUpdate = K.needsUpdate = true;

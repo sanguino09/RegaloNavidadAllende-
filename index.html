@@ -2,33 +2,41 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Un regalo para Allende</title>
-<meta name="claude:search" content="Regalo de Navidad en 3D: un salón de noche con un abeto iluminado y una caja con lazo rojo en el centro. Se toca la caja, la cámara se acerca, se abre la tapa y sale una foto con una dedicatoria, con música de cajita. Tarjeta navideña interactiva, felicitación animada, gift box reveal.">
+<meta name="description" content="Toca el regalo que hay debajo del árbol.">
+<meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="theme-color" content="#120a07">
+<link rel="preload" as="image" href="media/v-1.webp" media="(max-aspect-ratio: 33/50)">
+<link rel="preload" as="image" href="media/h-1.webp" media="not all and (max-aspect-ratio: 33/50)">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Playwrite+ES:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Playwrite+ES:wght@400&display=swap">
 <link rel="stylesheet" href="estilo.css">
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
-} }
-</script>
 </head>
-<body class="cargando">
-<canvas id="escena" aria-hidden="true"></canvas>
+<body>
+<!-- El 3D va ya renderizado (carpeta estudio): tres imágenes que se funden en reposo y un vídeo al abrir -->
+<div id="escena" aria-hidden="true">
+  <video muted playsinline preload="auto" disablepictureinpicture></video>
+  <div id="reposo"><img alt=""><img alt=""><img alt=""></div>
+</div>
 
 <main>
   <section id="portada">
-    <h1>Allende, hay algo para ti debajo del árbol</h1>
-    <div id="carga" role="status"><span>Encendiendo las luces</span><i><b></b></i></div>
-    <button id="abrir" type="button">Abrir el regalo</button>
+    <h1>Allende, parece que también hay algo para ti debajo del árbol</h1>
+    <button id="abrir" type="button" aria-label="Abrir el regalo"></button>
   </section>
 
-  <!-- La foto es img/foto.jpg. La dedicatoria se cambia aquí mismo. -->
-  <section id="tarjeta" aria-live="polite" hidden>
-    <img id="hueco" src="img/foto.jpg" alt="Una foto de los cuatro poniendo caras divertidas">
+  <section id="tarjeta" hidden>
+    <div id="marco">
+      <div id="foto">
+        <figure>
+          <img src="media/foto.jpg" alt="Una foto de los cuatro poniendo caras divertidas">
+          <figcaption>Diciembre 2026</figcaption>
+        </figure>
+        <div id="dorso" aria-hidden="true">Para Allende</div>
+      </div>
+    </div>
+    <!-- La dedicatoria se cambia aquí mismo -->
     <div id="texto">
       <p class="grande">Allende,</p>
       <p>siento no poder darte un regalo en persona para que puedas abrir, pero con esto quiero recordarte</p>
@@ -45,6 +53,6 @@
   </svg>
 </button>
 
-<script type="module" src="js/escena.js" onerror="document.body.className='plano'"></script>
+<script type="module" src="regalo.js"></script>
 </body>
 </html>
