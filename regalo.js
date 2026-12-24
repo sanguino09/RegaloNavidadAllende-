@@ -107,24 +107,34 @@ abrir.addEventListener('click', () => {
     reposo.classList.add('fuera');
     return acabar();
   }
-  // el reloj es el del vídeo; si no arranca, se sigue sin él
-  let cero = performance.now(), listo = false;
-  const empieza = () => { if (!listo) { listo = true; cero = performance.now() - video.currentTime * 1000; reposo.classList.add('fuera'); } };
+  // El reloj sigue al vídeo mientras avanza. Si no carga o se atasca, la foto sale igual.
+  let modo = 'espera', cero = performance.now(), visto = -1, avance = cero;
+  const pide = cero;
+  const sinVideo = (ahora, t) => { modo = 'solo'; cero = ahora - t * 1000; };
   video.currentTime = 0;
-  video.addEventListener('playing', empieza, { once: true });
+  video.addEventListener('playing', () => {
+    if (modo !== 'espera') return;
+    modo = 'video';
+    avance = performance.now();
+    cero = avance - video.currentTime * 1000;
+    reposo.classList.add('fuera');
+  }, { once: true });
   video.play().catch(() => {});
   const cuadro = ahora => {
+    bucle = requestAnimationFrame(cuadro);
+    if (modo === 'espera') {
+      if (!video.error && ahora - pide < 4000) return;
+      sinVideo(ahora, 2.3);
+    }
     let t = (ahora - cero) / 1000;
-    if (listo) {
-      const d = video.currentTime - t;
-      if (Math.abs(d) > 0.12) { cero -= d * 1000; t += d; }
-    } else if (t < 4 && !video.error) {
-      bucle = requestAnimationFrame(cuadro);
-      return;
-    } else { listo = true; cero = ahora - 2300; t = 2.3; }
+    if (modo === 'video') {
+      if (video.currentTime !== visto) { visto = video.currentTime; avance = ahora; }
+      if (video.error || (ahora - avance > 2500 && !video.ended)) sinVideo(ahora, t = Math.max(2.3, visto));
+      else if (!video.ended && Math.abs(visto - t) > 0.12) { t = visto; cero = ahora - t * 1000; }
+    }
     posar(t);
     if (t > 5.1) tarjeta.classList.add('leer');
-    if (t < 5.4) bucle = requestAnimationFrame(cuadro); else acabar();
+    if (t >= 5.4) { cancelAnimationFrame(bucle); acabar(); }
   };
   bucle = requestAnimationFrame(cuadro);
 });
