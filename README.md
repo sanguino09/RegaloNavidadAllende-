@@ -36,4 +36,4 @@ node render.cjs v fotos . salida   # imágenes de reposo y medidas
 - [three.js](https://threejs.org), licencia MIT.
 - De [Poly Haven](https://polyhaven.com), todo CC0: el salón `christmas_photo_studio_01`, los candelabros `brass_candleholders` y las texturas `herringbone_parquet`, `crepe_satin` y `knitted_fleece`.
 - El abeto, la caja y el lazo se generan por código.
-- Música: «Noche de paz» (F. X. Gruber, 1818), sintetizada en el navegador.
+- Música: "It Came Upon a Midnight Clear", Kevin MacLeod ([incompetech.com](https://incompetech.com)), licencia [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). Recortada y con el volumen ajustado.

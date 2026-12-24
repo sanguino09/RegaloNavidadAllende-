@@ -1,5 +1,5 @@
 // La web: coloca la escena ya renderizada, reproduce la apertura y mueve la foto con CSS 3D.
-import { crearMusica } from './musica.js';
+import { crearMusica } from './musica.js?v=3';
 
 const $ = id => document.getElementById(id);
 const [escena, reposo, abrir, tarjeta, marco, foto] = ['escena', 'reposo', 'abrir', 'tarjeta', 'marco', 'foto'].map($);
@@ -46,8 +46,8 @@ function encuadrar() {
   });
   if (nueva !== vista) {
     vista = nueva;
-    reposo.querySelectorAll('img').forEach((i, n) => { i.src = `media/${vista}-${n + 1}.webp`; });
-    video.src = `media/${vista}.mp4`;
+    reposo.querySelectorAll('img').forEach((i, n) => { i.src = `media/${vista}-${n + 1}.webp?v=3`; });
+    video.src = `media/${vista}.mp4?v=3`;
     video.load();
     if (abierta) video.addEventListener('loadedmetadata', () => { video.currentTime = Math.max(0, video.duration - 0.05); }, { once: true });
   }
