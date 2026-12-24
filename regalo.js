@@ -2,7 +2,7 @@
 import { crearMusica } from './musica.js?v=3';
 
 const $ = id => document.getElementById(id);
-const [escena, reposo, abrir, tarjeta, marco, foto] = ['escena', 'reposo', 'abrir', 'tarjeta', 'marco', 'foto'].map($);
+const [escena, reposo, abrir, tarjeta, marco, foto, texto] = ['escena', 'reposo', 'abrir', 'tarjeta', 'marco', 'foto', 'texto'].map($);
 const video = document.querySelector('video');
 const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const musica = crearMusica();
@@ -54,9 +54,25 @@ function encuadrar() {
   medir();
 }
 
+// La foto ocupa lo que deja libre el texto, para que todo quepa sin desplazar.
+// Se mide el alto visible de verdad: en el móvil, vh no descuenta la barra del navegador.
+function ajustar() {
+  const W = tarjeta.clientWidth, H = tarjeta.clientHeight, lado = W / H >= 1.25;
+  const s = getComputedStyle(tarjeta), aire = parseFloat(s.paddingTop) + parseFloat(s.paddingBottom);
+  let letra = lado ? Math.min(25, Math.max(15, H * 0.028)) : Math.min(21, Math.max(16, H * 0.022)), libre;
+  for (;; letra -= 0.5) {
+    texto.style.fontSize = letra + 'px';
+    libre = H - aire - (lado ? 0 : parseFloat(s.rowGap) + texto.offsetHeight);
+    if (letra <= 13 || (lado ? texto.offsetHeight <= libre : libre >= H * 0.4)) break;
+  }
+  const alto = lado ? Math.min(H * 0.8, W * 0.58) : Math.min(H * 0.5, W * 1.08, (W - 130) * 1.39, Math.max(libre, H * 0.3)); // y sin pisar el botón de la música
+  marco.style.setProperty('--alto', Math.floor(alto) + 'px');
+}
+
 // dónde acaba la foto, respecto a la pantalla
 function medir() {
   if (tarjeta.hidden) return;
+  ajustar();
   const r = marco.getBoundingClientRect();
   meta = { x: r.left + r.width / 2, y: r.top + r.height / 2 + tarjeta.scrollTop, w: r.width, h: r.height, l: r.left, t: r.top + tarjeta.scrollTop };
   // mientras sale, la pared delantera de la caja la tapa
@@ -155,4 +171,7 @@ $('otra').addEventListener('click', () => {
 $('sonido').addEventListener('click', () => $('sonido').setAttribute('aria-pressed', musica.alternar()));
 document.addEventListener('visibilitychange', () => musica.pausar(document.hidden));
 addEventListener('resize', encuadrar);
+// la letra manuscrita se pide ya, para que el texto no cambie de tamaño al aparecer
+document.fonts.load('16px "Playwrite ES"').catch(() => {});
+document.fonts.addEventListener('loadingdone', medir);
 encuadrar();

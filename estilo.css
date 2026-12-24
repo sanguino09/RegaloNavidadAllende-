@@ -39,15 +39,16 @@ h1 {
 /* ---- tarjeta ---- */
 #tarjeta {
   position: fixed; inset: 0; overflow: hidden auto;
-  display: grid; align-content: safe center; justify-items: center; gap: clamp(16px, 3vh, 32px);
-  padding: clamp(18px, 3.4vh, 40px) max(22px, 6vw);
+  display: grid; align-content: safe center; justify-items: center; gap: clamp(12px, 3dvh, 32px);
+  padding: clamp(14px, 3.2dvh, 40px) max(22px, 6vw);
 }
 #tarjeta::before {
   content: ""; position: fixed; inset: 0; z-index: -1; opacity: 0; transition: opacity 1.4s;
   background: linear-gradient(to bottom, transparent 40%, rgb(18 10 7 / .6) 64%, rgb(18 10 7 / .75));
 }
 #tarjeta.leer::before { opacity: 1; }
-#marco { --alto: min(50vh, 108vw); height: var(--alto); aspect-ratio: 300 / 418; perspective: calc(var(--alto) * 3); }
+/* --alto y el tamaño de letra los ajusta regalo.js al hueco que hay */
+#marco { --alto: min(45vh, 108vw); height: var(--alto); aspect-ratio: 300 / 418; perspective: calc(var(--alto) * 3); }
 #foto { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; will-change: transform; visibility: hidden; }
 #foto > * { position: absolute; inset: 0; margin: 0; background: #fbf6ec; border-radius: 2px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 #foto figure { display: flex; flex-direction: column; padding: 4.3%; padding-bottom: 0; }
@@ -62,11 +63,9 @@ h1 {
 .leer #texto > * { opacity: 1; transform: none; }
 .leer #texto > :nth-child(2) { transition-delay: .7s; }
 .leer #texto > :nth-child(3) { transition-delay: 2.4s; }
-.leer #texto > :nth-child(4) { transition-delay: 3.6s; }
-.leer #texto > :nth-child(5) { transition-delay: 5s; }
+.leer #texto > :nth-child(4) { transition-delay: 4s; }
 #texto p { margin: 0 0 .45em; }
 #texto .grande { font-size: 1.35em; line-height: 1.7; }
-#texto .fecha { font-size: 14px; }
 #otra { margin-top: 14px; font: 400 16px/1.2 var(--titulo); border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgb(248 234 210 / .5); padding: 10px 22px; min-height: 44px; }
 #otra:hover { background: rgb(248 234 210 / .12); }
 
@@ -79,8 +78,7 @@ h1 {
   h1 { left: max(28px, 7vw); right: auto; top: 50%; transform: translateY(-50%); margin: 0; padding: 0; text-align: left; font-size: clamp(22px, 3.3vw, 54px); max-width: 8em; }
   #tarjeta { grid-template-columns: auto minmax(0, 25em); align-items: center; justify-content: center; gap: clamp(28px, 6vw, 96px); }
   #tarjeta::before { background: linear-gradient(to right, transparent 48%, rgb(18 10 7 / .5) 66%, rgb(18 10 7 / .7)); }
-  #marco { --alto: min(80vh, 58vw); }
-  #texto { text-align: left; font-size: clamp(15px, 2.8vh, 25px); }
+  #texto { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
   #reposo img { animation: none !important; }
